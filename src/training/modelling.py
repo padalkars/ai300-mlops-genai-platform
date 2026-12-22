@@ -1,7 +1,7 @@
 import pandas as pd
 import numpy as np
 import joblib 
-from evaluate import Evaluate
+from src.training.evaluate import Evaluate
 from pathlib import Path
 
 
@@ -56,28 +56,32 @@ class Modeling:
             entity.to_csv(entity, folder_path / file_name + ".csv")
 
 
-    def driver(self, features, save_results=False):
+    def driver(self, features, save_results=False, cv_fold_no=''):
         """
         Input:
         features:- The input features to be used for training 
         save_results:- A flag indicating whether to save the results or not. 
                        Not required during the cross validation stage
+        cv_fold_no:- The fold number in case of cross validation
 
         Return:
         trained_model:- The trained model, a serailized object.
         results:- The metrics obtained for training and testing data.
 
         """
+        if(cv_fold_no!=''):
+            cv_fold_no = f"_Fold_{cv_fold_no}"
+        
         # Model training
         trained_model, train_results, test_results = self.training(features=features)
         
         # Model Evaluation
         eval_obj_train = Evaluate(X=self.X_train, actuals=train_results["Actuals"], predicted=train_results["Predicted"],
-                                  data_set_name="Train Data")
+                                  data_set_name="Train Data"+cv_fold_no)
         train_metrics = eval_obj_train.driver(trained_model=trained_model) 
 
         eval_obj_test = Evaluate(X=self.X_test, actuals=test_results["Actuals"], predicted=test_results["Predicted"], 
-                                data_set_name="Test Data")
+                                data_set_name="Test Data"+cv_fold_no)
         test_metrics = eval_obj_test.driver(trained_model=trained_model)
 
         train_metrics, test_metrics = list(map(pd.DataFrame, [train_metrics,

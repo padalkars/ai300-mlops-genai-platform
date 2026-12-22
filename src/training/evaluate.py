@@ -37,8 +37,10 @@ class Evaluate:
         accuracy = round((TP+TN)/(TP+FP+TN+FN), 2)
         precision = round(TP/(TP+FP), 2)
         recall = round(TP/(TP+FN), 2)
+        f1_score = round(2*precision*recall/(precision+recall), 2)
 
-        return {"Accuracy": [accuracy], "Precision": [precision], "Recall": [recall], "Data Set": [self.data_set_name]}
+        return {"Accuracy": [accuracy], "Precision": [precision], "Recall": [recall], 
+                "F1_Score":f1_score, "Data Set": [self.data_set_name]}
 
     def get_roc_curve(self, trained_model):
         """

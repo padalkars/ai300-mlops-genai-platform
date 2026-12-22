@@ -51,3 +51,29 @@ Comparing various jobs:-
 ML Flow:- An entity used for tracking experiments and logging the model, results, artifacts obtained from the training process.
 
 Workspace vs Environment:- 
+
+
+                         AZURE ML JOBS
+                              │
+          ┌───────────────────┼───────────────────┐
+          │                   │                   │
+          ▼                   ▼                   ▼
+       COMMAND             SWEEP              PIPELINE
+          │                   │                   │
+      Run code          Tune parameters       Orchestrate
+          │                   │                   │
+          │             ┌─────┼─────┐       ┌─────┼─────┐
+          │             ▼     ▼     ▼       ▼     ▼     ▼
+          │           Trial  Trial Trial   Prep  Train Eval
+          │
+          ├── Single-node
+          │
+          └── Distributed
+          
+                       PARALLEL
+                           │
+                    Same operation
+                           │
+                 ┌─────────┼─────────┐
+                 ▼         ▼         ▼
+              Data 1     Data 2    Data 3

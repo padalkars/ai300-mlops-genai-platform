@@ -1,11 +1,15 @@
 1. What problem does Azure Machine Learning solve?
-Answer:-
+Answer:- Azure ML helps automate model training using AutoML along with Model Monitoring and Model Serving.
+
 2. What is an Azure workspace?
 Answer:-
+
 3. What is an ML pipeline?
-Answer:- An 
+Answer:- A ML pipeline is a series of connected components processing tasks in a sequence and producing the end result. 
+
 4. What is an ML component?
-Answer:- 
+Answer:- An individual task of the ML pipeline.
+
 5. Where does MLflow fit?
 Answer:- It is used for model tracking/monitoring.
          Between model training activity and the model deployment activity.
@@ -15,5 +19,13 @@ Answer:-
 Answer:- 1. Data --> 
          2. Preprocessing --> Missing Value Handling, Outlier Handling, Scaling, Feature Engineering
          3. Model Building(Train + Evaluate) --> Statistical Analysis(Uni-variate + Bi-variate) -->     Algorithm Selection --> Parameter Tuning --> Re-training
-         4. CI/CD -->  
-         5. Model Monitoring
+         4. CI/CD --> Code --> Build --> Test --> Deploy
+         5. Model Monitoring --> Check for model drift using CSI and PSI.
+
+Workspace -->-->-->-->--> Restaurant
+Compute   -->-->-->-->--> Kitchen
+Component -->-->-->-->--> Recipe
+Model     -->-->-->-->--> Dish
+Tracking  -->-->-->-->--> Recipe/Dish Log Book
+Endpoint  -->-->-->-->--> Serve the dish post garnishing
+

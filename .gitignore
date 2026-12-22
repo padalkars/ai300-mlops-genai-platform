@@ -5,3 +5,7 @@ __pycache__/
 \Every Day Target Plan
 \Q&A
 \docs\Notes
+testing_package_installation.py
+.Supreme_Environment
+.venv-azureml
+requirements.txt

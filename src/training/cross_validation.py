@@ -1,6 +1,6 @@
-from evaluate import Evaluate
+from src.training.evaluate import Evaluate
 import pandas as pd
-from modelling import Modeling
+from src.training.modelling import Modeling
 from sklearn.model_selection import StratifiedKFold as SKF
 from pathlib import Path
 
@@ -18,20 +18,21 @@ class CrossValidation:
         self.target_var = target_var
         self.independent_vars = independent_vars
 
-    def training(self, X_train, y_train, X_test, y_test, features):
+    def training(self, X_train, y_train, X_test, y_test, features, fold_num):
         """
         Input:
-        X_train:- 
+        X_train:- The training dataset containing the independent variables.
         y_train:- The actual target values for the train data set
-        X_test :-
-        y_test:- The actual target values for the test data set
-        features:- The independent features(/variables)
+        X_test :- The testing dataset containing the independent variables.
+        y_test:- The actual target values for the test data set.
+        features:- The independent features(/variables).
+        fold_num:- The tag for the fold being considered.
 
         Return:
         results:- A dataframe comprising of evaluation metrics for the train and test set
         """
         modelling_instance = Modeling(X_train, y_train, X_test, y_test, ml_algo_obj=self.algo_obj)
-        trained_model, results = modelling_instance.driver(features=features, save_results=False)
+        trained_model, results = modelling_instance.driver(features=features, save_results=False, cv_fold_no=fold_num)
 
         return results
 
