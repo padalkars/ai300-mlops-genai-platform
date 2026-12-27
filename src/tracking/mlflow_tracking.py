@@ -13,14 +13,14 @@ class ExperimentTracking:
         self.exp_name = exp_name
         self.tracking_uri = tracking_uri
         mlflow.set_tracking_uri(self.tracking_uri)
-        experiment = mlflow.get_experiment_by_name(exp_name)
-        if experiment is None:
+        self.experiment = mlflow.get_experiment_by_name(exp_name)
+        if self.experiment is None:
             self.experiment_id = mlflow.create_experiment(
                 exp_name,
                 tags={"version": "v1", "priority": "P1"},
             )
         else:
-            self.experiment_id = experiment.experiment_id
+            self.experiment_id = self.experiment.experiment_id
 
         self.is_parent_run = is_parent_run
         self.active_parent_run = None        
@@ -53,7 +53,7 @@ class ExperimentTracking:
             client = MlflowClient(tracking_uri=self.tracking_uri)
             client.set_terminated(run_id=parent_run_id, status="FINISHED")
 
-    def logging(self, result_data:dict, parent_run_id=None, is_child_run=False, run_name=None):
+    def logging(self, result_data:dict, parent_run_id=None, run_name=None):
         """
         Artifacts, Metrics, Models
         Input:-
@@ -63,24 +63,23 @@ class ExperimentTracking:
         """
        
         # object that acts as a context manager wrapping the run's state
-        active_child_run = mlflow.start_run(run_name=run_name,
+        with mlflow.start_run(run_name=run_name,
                                 experiment_id=self.experiment_id,
                                 parent_run_id=parent_run_id,
                                 nested=True,
-                                )
+                                ) as active_child_run:
         
-        if(isinstance(result_data, dict)):            
-            mlflow.log_metrics(result_data)
-            print(f"Result Logged:- {result_data}")
+            if(isinstance(result_data, dict)):            
+                mlflow.log_metrics(result_data)
 
-            experiment = mlflow.get_experiment(self.experiment_id)
+                print(f"Result Logged:- {result_data}")
             
-        mlflow.end_run()
+        # mlflow.end_run()
 
         # Get run name
-        print(f"Parent run: {self.active_parent_run.info.run_id}\tChild run: {active_child_run.info.run_id}")
+        # print(f"Parent run: {self.active_parent_run.info.run_id}\tChild run: {active_child_run.info.run_id}")
         print(f"Name: {self.exp_name}")
         print(f"Experiment_id: {self.experiment_id}")
-        print(f"Artifact Location: {experiment.artifact_location}")
-        print(f"Tags: {experiment.tags}")
-        print(f"Lifecycle_stage: {experiment.lifecycle_stage}")
+        print(f"Artifact Location: {self.experiment.artifact_location}")
+        print(f"Tags: {self.experiment.tags}")
+        print(f"Lifecycle_stage: {self.experiment.lifecycle_stage}")
