@@ -10,3 +10,4 @@ testing_package_installation.py
 .venv-azureml
 requirements.txt
 \src\tracking\Nested_Run_Stucture.txt
+mlflow.db

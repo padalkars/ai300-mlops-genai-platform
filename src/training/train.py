@@ -67,8 +67,8 @@ for fold_num,data_tup in enumerate(stratified_folds):
     train_result_dict = {col:train_results[col][0] for col in train_results.columns}
     test_result_dict = {col:test_results[col][0] for col in test_results.columns}
 
-    tracking.logging(result_data=train_result_dict, parent_run_id=parent_run_id, is_child_run=True, run_name="Train Data_Fold_"+str(fold_num+1))
-    tracking.logging(result_data=test_result_dict, parent_run_id=parent_run_id, is_child_run=True, run_name="Test Data_Fold_"+str(fold_num+1))
+    tracking.logging(result_data=train_result_dict, parent_run_id=parent_run_id, run_name="Train Data_Fold_"+str(fold_num+1))
+    tracking.logging(result_data=test_result_dict, parent_run_id=parent_run_id, run_name="Test Data_Fold_"+str(fold_num+1))
     
     print({"Train Data_Fold_"+str(fold_num) :train_result_dict})
     print({"Test Data_Fold_"+str(fold_num) :test_result_dict})

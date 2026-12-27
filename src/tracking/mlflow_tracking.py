@@ -53,7 +53,7 @@ class ExperimentTracking:
             client = MlflowClient(tracking_uri=self.tracking_uri)
             client.set_terminated(run_id=parent_run_id, status="FINISHED")
 
-    def logging(self, result_data:dict|pd.DataFrame, parent_run_id=None, is_child_run=False, run_name=None):
+    def logging(self, result_data:dict, parent_run_id=None, is_child_run=False, run_name=None):
         """
         Artifacts, Metrics, Models
         Input:-
@@ -61,27 +61,26 @@ class ExperimentTracking:
             parent_run_id:- Used in case of child runs. Need to specify the parent's run_id
             run_name:- Name of new run. The name of the fold in case of K-fold CV.
         """
-        if(is_child_run):
-           
-            # object that acts as a context manager wrapping the run's state
-            active_child_run = mlflow.start_run(run_name=run_name,
-                                   experiment_id=self.experiment_id,
-                                   parent_run_id=parent_run_id,
-                                   nested=True,
-                                   )
-            
-            if(isinstance(result_data, dict)):            
-                mlflow.log_metrics(result_data)
-                print(f"Result Logged:- {result_data}")
+       
+        # object that acts as a context manager wrapping the run's state
+        active_child_run = mlflow.start_run(run_name=run_name,
+                                experiment_id=self.experiment_id,
+                                parent_run_id=parent_run_id,
+                                nested=True,
+                                )
+        
+        if(isinstance(result_data, dict)):            
+            mlflow.log_metrics(result_data)
+            print(f"Result Logged:- {result_data}")
 
-                experiment = mlflow.get_experiment(self.experiment_id)
+            experiment = mlflow.get_experiment(self.experiment_id)
             
-            mlflow.end_run()
+        mlflow.end_run()
 
-            # Get run name
-            print(f"Parent run: {self.active_parent_run.info.run_id}\tChild run: {active_child_run.info.run_id}")
-            print(f"Name: {self.exp_name}")
-            print(f"Experiment_id: {self.experiment_id}")
-            print(f"Artifact Location: {experiment.artifact_location}")
-            print(f"Tags: {experiment.tags}")
-            print(f"Lifecycle_stage: {experiment.lifecycle_stage}")
+        # Get run name
+        print(f"Parent run: {self.active_parent_run.info.run_id}\tChild run: {active_child_run.info.run_id}")
+        print(f"Name: {self.exp_name}")
+        print(f"Experiment_id: {self.experiment_id}")
+        print(f"Artifact Location: {experiment.artifact_location}")
+        print(f"Tags: {experiment.tags}")
+        print(f"Lifecycle_stage: {experiment.lifecycle_stage}")
