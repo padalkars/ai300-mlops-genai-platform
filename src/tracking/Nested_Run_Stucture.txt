@@ -1,0 +1,22 @@
+ML Flow Experiment --> Experiment_id    
+    |  
+    Data Pre-processing -- Ml Flow Run ---> run_id
+    |
+    Cross Validation -- Ml Flow Run ---> run_id
+        |
+        Logistic Regression; Fold 1; Fold 2; Fold 3; Fold 4; Fold 5
+        |
+        Decision Tree; Fold 1; Fold 2; Fold 3; Fold 4; Fold 5
+        |
+        Random Forest; Fold 1; Fold 2; Fold 3; Fold 4; Fold 5
+        |
+        SVM; Fold 1; Fold 2; Fold 3; Fold 4; Fold 5
+    |
+    Final Model --> Ml Flow Run ---> run_id
+        |
+        Trained Model
+        Train Metrics(Precision, Recall, F1-Score, Accuracy)
+        Test Metrics(Precision, Recall, F1-Score, Accuracy)
+    |
+    Scoring(Validation Set) --> ML Flow Run --> run_id
+    

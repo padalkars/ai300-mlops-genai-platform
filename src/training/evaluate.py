@@ -14,6 +14,7 @@ class Evaluate:
         self.actuals = actuals
         self.predicted = predicted
         self.data_set_name = data_set_name
+        self.auc = None
 
     def get_metrics(self):
         """Compute the Accuracy, Precision and Recall
@@ -40,7 +41,7 @@ class Evaluate:
         f1_score = round(2*precision*recall/(precision+recall), 2)
 
         return {"Accuracy": [accuracy], "Precision": [precision], "Recall": [recall], 
-                "F1_Score":f1_score, "Data Set": [self.data_set_name]}
+                "F1_Score":f1_score, "Data Set": [self.data_set_name], "AUC_Score": [self.auc]}
 
     def get_roc_curve(self, trained_model):
         """
@@ -53,7 +54,7 @@ class Evaluate:
         predicted_probability = trained_model.predict_proba(self.X)[:, 1]
 
         # Area under the curve - roc_score
-        auc = round(roc_auc_score(y_true=self.actuals, y_score=predicted_probability), 2)
+        self.auc = round(roc_auc_score(y_true=self.actuals, y_score=predicted_probability), 2)
         fpr, tpr, _ = roc_curve(y_score=predicted_probability, y_true=self.actuals)
 
         # Plot the auc-roc curve
@@ -64,7 +65,7 @@ class Evaluate:
 
         plt.xlabel("False Positive Rate")
         plt.ylabel("Recall")
-        ax.legend([auc], loc="lower right")
+        ax.legend([self.auc], loc="lower right")
         plt.show()
 
     def driver(self, trained_model):
