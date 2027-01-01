@@ -1,9 +1,6 @@
 import mlflow
-import pandas as pd
-from pathlib import Path
-from collections import defaultdict 
-from mlflow.data.pandas_dataset import PandasDataset
 from mlflow.tracking import MlflowClient
+from pathlib import Path
 
 class ExperimentTracking:
     # Local tracking
@@ -53,13 +50,14 @@ class ExperimentTracking:
             client = MlflowClient(tracking_uri=self.tracking_uri)
             client.set_terminated(run_id=parent_run_id, status="FINISHED")
 
-    def logging(self, result_data:dict, parent_run_id=None, run_name=None):
+    def logging(self, result_data:dict|str, parent_run_id=None, run_name=None, image_path:Path|None=None):
         """
         Artifacts, Metrics, Models
         Input:-
-            result_data:- A dictionary contatining metrics and corresponding values.
+            result_data:- A dictionary contatining metrics and corresponding values or a file path.
             parent_run_id:- Used in case of child runs. Need to specify the parent's run_id
             run_name:- Name of new run. The name of the fold in case of K-fold CV.
+            image_path:- The local image file to log as an artifact
         """
        
         # object that acts as a context manager wrapping the run's state
@@ -67,15 +65,18 @@ class ExperimentTracking:
                                 experiment_id=self.experiment_id,
                                 parent_run_id=parent_run_id,
                                 nested=True,
-                                ) as active_child_run:
+                                ):
         
-            if(isinstance(result_data, dict)):            
+            if(isinstance(result_data, dict)):
                 mlflow.log_metrics(result_data)
 
                 print(f"Result Logged:- {result_data}")
+            if(isinstance(result_data, str)):
+                mlflow.log_artifact(result_data)
+                print(f"The file is saved as a mlflow artifact")
+            if image_path is not None:
+                mlflow.log_artifact(str(image_path))
             
-        # mlflow.end_run()
-
         # Get run name
         # print(f"Parent run: {self.active_parent_run.info.run_id}\tChild run: {active_child_run.info.run_id}")
         print(f"Name: {self.exp_name}")

@@ -29,11 +29,12 @@ class CrossValidation:
         fold_num:- The tag for the fold being considered.
 
         Return:
-        results:- A dataframe comprising of evaluation metrics for the train and test set
+        results:- A dataframe comprising of evaluation metrics for the train and test set along-with 
+                  the ROC_AUC figure object
+                  
         """
         modelling_instance = Modeling(X_train, y_train, X_test, y_test, ml_algo_obj=self.algo_obj)
         trained_model, results = modelling_instance.driver(features=features, save_results=False, cv_fold_no=fold_num)
-
 
         return results
 

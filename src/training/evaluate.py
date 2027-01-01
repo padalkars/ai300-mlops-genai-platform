@@ -67,10 +67,19 @@ class Evaluate:
         plt.ylabel("Recall")
         ax.legend([self.auc], loc="lower right")
         plt.show()
-
+        return fig
+    
     def driver(self, trained_model):
-        self.get_roc_curve(trained_model=trained_model)
+        """
+        Input:
+            trained_model:-
+
+        Return:
+            metrics_dict:- The metrics along-with the ROC_AUC curve figure object.
+        """
+        roc_auc_fig_obj = self.get_roc_curve(trained_model=trained_model)
         metrics_dict = self.get_metrics()
+        metrics_dict["ROC_AUC_fig_obj"] = [roc_auc_fig_obj]
         return metrics_dict
         
         
